@@ -126,7 +126,7 @@ export default function Contact() {
 
               <div className="flex items-center gap-4">
                 <SocialLink href="https://github.com/susatwik" icon={<GithubIcon />} label="GitHub" />
-                <SocialLink href="https://www.linkedin.com/in/sathwvik-manuri/" icon={<LinkedinIcon />} label="LinkedIn" />
+                <SocialLink href="https://www.linkedin.com/in/susatwik/" icon={<LinkedinIcon />} label="LinkedIn" />
                 {/* <SocialLink href="https://twitter.com/" icon={<TwitterIcon />} label="Twitter" /> */}
               </div>
             </div>
