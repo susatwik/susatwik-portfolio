@@ -45,7 +45,7 @@ export default function Contact() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[.22em] text-blue-300">Connect</p>
-          <h2 className="mt-4 text-4xl font-black tracking-tight sm:text-6xl">Let's build something <span className="bg-gradient-to-r from-white to-blue-400 bg-clip-text text-transparent">useful.</span></h2>
+          <h2 className="mt-4 text-4xl font-black tracking-tight sm:text-6xl">Let&apos;s build something <span className="bg-gradient-to-r from-white to-blue-400 bg-clip-text text-transparent">useful.</span></h2>
           <p className="mt-6 max-w-lg leading-8 text-slate-300">For software engineering, full-stack and AI opportunities, contact me directly or send a message here.</p>
           <div className="mt-8 flex flex-wrap gap-5 text-sm font-medium">
             <a href="mailto:sathwvikmanuri@gmail.com" className="break-all text-blue-200 underline-offset-4 hover:underline">sathwvikmanuri@gmail.com</a>
