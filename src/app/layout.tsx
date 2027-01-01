@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import SplashCursor from "../components/SplashCursor";
-import PortfolioIntro from "../components/ui/PortfolioIntro";
+
+const origin = "https://susatwikmanuri.vercel.app";
+const description =
+  "Susatwik Manuri is a full-stack and AI developer pursuing B.Tech Computer Science and Engineering at SASI Institute of Technology and Engineering (2027). Explore AI agents, web applications and software engineering projects.";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,125 +13,95 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Susatwik Manuri | B.Tech CSE Student & Software Developer",
-  description:
-    "Official portfolio of Susatwik Manuri (Manuri Susatwik / M. Susatwik), B.Tech Computer Science and Engineering student at Sasi Institute of Technology and Engineering (SITE), Tadepalligudem, Andhra Pradesh. View projects, skills, and contact links.",
+  metadataBase: new URL(origin),
+  title: {
+    default: "Susatwik Manuri | Full-Stack & AI Developer",
+    template: "%s | Susatwik Manuri",
+  },
+  description,
+  applicationName: "Susatwik Manuri Portfolio",
+  authors: [{ name: "Susatwik Manuri", url: origin }],
   keywords: [
     "Susatwik Manuri",
-    "Manuri Susatwik",
-    "Susatwik",
-    "M. Susatwik",
-    "M Susatwik",
-    "Susatwik M",
-    "Sasi Institute of Technology and Engineering",
-    "Veerampalem",
-    "Tadepalligudem",
-    "Andhra Pradesh",
-    "Software Developer",
+    "Susatwik Manuri Portfolio",
     "AI Developer",
+    "Generative AI Developer",
+    "Full-Stack Developer",
+    "Software Engineer",
+    "AI Agent Developer",
+    "SASI Institute of Technology and Engineering",
   ],
-  authors: [{ name: "Susatwik Manuri" }],
-  alternates: {
-    canonical: "https://susatwikmanuri.vercel.app/",
-  },
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
     type: "profile",
-    title: "Susatwik Manuri | Software & AI Developer",
-    description:
-      "Official portfolio of Susatwik Manuri, B.Tech CSE student at Sasi Institute of Technology and Engineering, Tadepalligudem.",
-    url: "https://susatwikmanuri.vercel.app/",
-    images: [
-      {
-        url: "https://susatwikmanuri.vercel.app/s.jpeg",
-      },
-    ],
+    url: origin,
+    siteName: "Susatwik Manuri",
+    title: "Susatwik Manuri | Full-Stack & AI Developer",
+    description,
+    locale: "en_IN",
+    images: [{ url: "/s.jpeg", width: 1200, height: 630, alt: "Susatwik Manuri" }],
   },
-  // Google Search Console Verification (uncomment and replace with your meta tag code)
-  // verification: {
-  //   google: "PASTE_CODE_HERE",
-  // },
+  twitter: {
+    card: "summary_large_image",
+    title: "Susatwik Manuri | Full-Stack & AI Developer",
+    description,
+    images: ["/s.jpeg"],
+  },
   icons: {
     icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
-    other: [
-      {
-        rel: "icon",
-        url: "/favicon-16x16.png",
-        sizes: "16x16",
-        type: "image/png",
-      },
-      {
-        rel: "icon",
-        url: "/favicon-32x32.png",
-        sizes: "32x32",
-        type: "image/png",
-      },
-      {
-        rel: "icon",
-        url: "/android-chrome-192.png",
-        sizes: "192x192",
-        type: "image/png",
-      },
-      {
-        rel: "icon",
-        url: "/android-chrome-512.png",
-        sizes: "512x512",
-        type: "image/png",
-      },
-    ],
   },
 };
 
-const personJsonLd = {
+const graph = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Susatwik Manuri",
-  givenName: "Susatwik",
-  familyName: "Manuri",
-  url: "https://susatwikmanuri.vercel.app/",
-  image: "https://susatwikmanuri.vercel.app/s.jpeg",
-  jobTitle: "B.Tech CSE Student & Full-Stack / AI Developer",
-  email: "mailto:sathwvikmanuri@gmail.com",
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Sasi Institute of Technology and Engineering",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Tadepalligudem",
-      addressRegion: "Andhra Pradesh",
-      addressCountry: "India",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": origin + "/#person",
+      name: "Susatwik Manuri",
+      givenName: "Susatwik",
+      familyName: "Manuri",
+      url: origin,
+      image: origin + "/s.jpeg",
+      jobTitle: "Full-Stack and AI Developer",
+      description: "B.Tech Computer Science and Engineering student, expected graduation May 2027.",
+      email: "mailto:sathwvikmanuri@gmail.com",
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "SASI Institute of Technology and Engineering",
+      },
+      sameAs: [
+        "https://github.com/susatwik",
+        "https://www.linkedin.com/in/susatwik/",
+      ],
     },
-  },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "3-91/1, Near ZP High School, Veerampalem",
-    addressLocality: "Tadepalligudem",
-    addressRegion: "Andhra Pradesh",
-    addressCountry: "India",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/susatwik/",
-    "https://github.com/susatwik",
+    {
+      "@type": "WebSite",
+      "@id": origin + "/#website",
+      url: origin,
+      name: "Susatwik Manuri Portfolio",
+      description,
+      inLanguage: "en-IN",
+      author: { "@id": origin + "/#person" },
+    },
   ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
+    <html lang="en">
+      <body className={`${inter.variable} antialiased`}>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
+          }}
         />
-      </head>
-      <body className={`${inter.variable} antialiased`}>
-        <PortfolioIntro />
-        <SplashCursor />
         {children}
       </body>
     </html>
