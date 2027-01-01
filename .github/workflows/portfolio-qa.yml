@@ -1,0 +1,43 @@
+name: Portfolio preview quality gates
+
+on:
+  push:
+    branches: [feat/premium-portfolio-2027]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install application dependencies
+        run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: Production build
+        run: npm run build
+      - name: Install browser runner
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Start website and run responsive QA
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          npx wait-on http://127.0.0.1:3000
+          node scripts/qa-smoke.mjs
+      - name: Upload screenshots and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-responsive-qa
+          path: qa-artifacts/
+          if-no-files-found: ignore
