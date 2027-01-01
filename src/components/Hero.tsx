@@ -1,144 +1,37 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useState } from "react";
-import LanyardCanvas from "./Lanyard";
-import DotGrid from "./DotGrid";
-import { Mail } from "lucide-react";
-import { RandomLetterSwapPingPong } from "./ui/random-letter-swap";
-import { InteractiveHoverButton } from "./ui/interactive-hover-button";
-import DownloadButton from "./ui/button-download";
+import Image from "next/image";
 
 export default function Hero() {
-  const [downloadStatus, setDownloadStatus] = useState<"idle" | "downloading" | "downloaded" | "complete">("idle")
-  const [progress, setProgress] = useState(0)
-
-  const handleDownload = () => {
-    if (downloadStatus !== "idle") return;
-
-    setDownloadStatus("downloading");
-    setProgress(0);
-
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setDownloadStatus("downloaded");
-          
-          // Trigger actual download
-          const link = document.createElement("a");
-          link.href = "/resume.pdf";
-          link.download = "Susatwik_Manuri_Resume.pdf";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-
-          return 100;
-        }
-        return prev + 5;
-      });
-    }, 100);
-
-    setTimeout(() => {
-      setDownloadStatus("complete");
-      setTimeout(() => {
-        setDownloadStatus("idle");
-        setProgress(0);
-      }, 1000);
-    }, 3500);
-  };
-
   return (
-    <div className="relative min-h-screen w-full flex flex-col md:flex-row items-center justify-center px-6 md:px-12 py-20 overflow-hidden bg-black" id="home">
-      {/* 1. Dot Grid Background */}
-      <div className="absolute inset-0 z-0">
-        <DotGrid
-          dotSize={4}
-          gap={20}
-          baseColor="#1a1a2e"
-          activeColor="#6366f1"
-          proximity={150}
-          shockRadius={300}
-        />
-      </div>
-
-      {/* 2. Interactive 3D Lanyard (Layered between background and content) */}
-      <div className="absolute inset-0 z-10 pointer-events-none">
-        <LanyardCanvas />
-      </div>
-
-      {/* 3. Hero Content */}
-      <div className="relative z-20 w-full md:w-1/2 flex flex-col items-start text-left space-y-6 pointer-events-none">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="pointer-events-auto"
-        >
-          <span className="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
-            Available for new opportunities
-          </span>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.1] flex flex-wrap gap-x-4">
-            <RandomLetterSwapPingPong label="Manuri" />
-            <RandomLetterSwapPingPong label="Susatwik" className="text-primary italic" />
+    <section id="home" className="hero-atmosphere relative flex min-h-[min(820px,100svh)] items-center overflow-hidden bg-[#040814] px-5 pb-20 pt-28 sm:px-8 lg:px-12">
+      <div aria-hidden="true" className="hero-particles absolute inset-0 opacity-60" />
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.2fr_.8fr]">
+        <div className="min-w-0">
+          <p className="mb-6 inline-flex rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[.2em] text-blue-200">
+            Software Engineer · AI & Full-Stack Developer
+          </p>
+          <h1 className="max-w-4xl text-[clamp(3.15rem,8vw,7rem)] font-black leading-[.98] tracking-[-.07em] text-white">
+            Susatwik <span className="block bg-gradient-to-br from-white via-slate-300 to-blue-500 bg-clip-text text-transparent">Manuri.</span>
           </h1>
-          <h2 className="text-xl md:text-2xl font-medium text-gray-400 mt-2">
-            Full Stack & AI Developer
-          </h2>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="max-w-lg text-lg text-gray-400 font-light leading-relaxed pointer-events-auto"
-        >
-          Building intelligent web systems, AI tools, and scalable digital products that push the boundaries of technology.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex flex-wrap gap-4 pt-4 pointer-events-auto items-center"
-        >
-          <InteractiveHoverButton 
-            text="View Projects" 
-            onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-          />
-          <button 
-            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-            className="flex items-center gap-2 px-8 py-4 bg-white/5 border border-white/10 text-white font-semibold rounded-full hover:bg-white/10 transition-all"
-          >
-            <Mail className="w-4 h-4" />
-            Contact Me
-          </button>
-          
-          <DownloadButton
-            downloadStatus={downloadStatus}
-            progress={progress}
-            onClick={handleDownload}
-            className="bg-white/5 border border-white/10 text-white font-semibold rounded-full hover:bg-white/10 transition-all h-[58px] w-48"
-          />
-        </motion.div>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+            I build intelligent applications, AI agents and full-stack products, with a focus on systems that solve real problems.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-slate-400">
+            B.Tech Computer Science & Engineering · SASI Institute of Technology and Engineering · May 2027
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#projects" className="rounded-full bg-blue-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">View projects</a>
+            <a href="/resume.pdf" download="Susatwik_Manuri_Resume.pdf" className="rounded-full border border-white/25 bg-white/10 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">Download résumé</a>
+            <a href="#contact" className="rounded-full border border-blue-400/40 px-6 py-3 font-semibold text-blue-200 transition-colors hover:bg-blue-400/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">Contact</a>
+          </div>
+        </div>
+        <div className="relative mx-auto w-full max-w-[380px] lg:max-w-[480px]">
+          <div aria-hidden="true" className="absolute -inset-5 rounded-[38px] bg-blue-500/15 blur-3xl" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] border border-blue-300/20 bg-gradient-to-br from-blue-950 via-slate-900 to-black shadow-[0_24px_100px_rgba(37,99,235,.18)]">
+            <Image src="/s.jpeg" alt="Portrait of Susatwik Manuri" fill priority sizes="(max-width: 1024px) 90vw, 480px" className="object-cover object-center" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040814]/60 via-transparent to-transparent" />
+          </div>
+        </div>
       </div>
-
-      {/* Spacer for Right Side on Desktop (to prevent text overlap if desired) */}
-      <div className="hidden md:block w-1/2 h-full pointer-events-none" />
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 z-30 pointer-events-none"
-      >
-        <span className="text-[10px] uppercase tracking-widest font-bold">Scroll to explore</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent" />
-      </motion.div>
-    </div>
+    </section>
   );
 }
