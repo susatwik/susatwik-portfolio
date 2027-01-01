@@ -22,7 +22,7 @@ try {
     if (width < 768) {
       const menu = page.getByRole("button", { name: "Menu" });
       await menu.click();
-      assert.equal(await menu.getAttribute("aria-expanded"), "true");
+      assert.equal(await page.locator('button[aria-controls="mobile-menu"]').getAttribute("aria-expanded"), "true");
       await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Projects", exact: true }).click();
       assert.equal(await page.getByRole("button", { name: "Menu" }).getAttribute("aria-expanded"), "false");
     }
