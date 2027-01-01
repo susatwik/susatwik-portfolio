@@ -24,7 +24,7 @@ try {
       await menu.click();
       assert.equal(await menu.getAttribute("aria-expanded"), "true");
       await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Projects", exact: true }).click();
-      assert.equal(await menu.getAttribute("aria-expanded"), "false");
+      assert.equal(await page.getByRole("button", { name: "Menu" }).getAttribute("aria-expanded"), "false");
     }
     await page.screenshot({ path: `qa-artifacts/home-${width}.png`, fullPage: true, animations: "disabled" });
 
