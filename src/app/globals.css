@@ -1,59 +1,48 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-}
-
 :root {
-  --background: #050505;
-  --foreground: #ffffff;
-  --primary: #6366f1;
-  --secondary: #a855f7;
+  --background: #040814;
+  --foreground: #f8fafc;
+  --primary: #3b82f6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
   --font-sans: var(--font-inter);
 }
 
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
-
-/* AI Grid Animation */
-.bg-grid {
-  background-size: 50px 50px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  mask-image: radial-gradient(circle at center, black, transparent 80%);
-}
-
-.glow-cursor {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
-  pointer-events: none;
+section[id] { scroll-margin-top: 5rem; }
+:focus-visible { outline: 2px solid #93c5fd; outline-offset: 4px; }
+.skip-link {
   position: fixed;
-  z-index: 0;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s ease;
+  top: .75rem;
+  left: .75rem;
+  z-index: 999;
+  background: #fff;
+  color: #000;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  transform: translateY(-180%);
 }
-
-@keyframes float {
-  0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(5deg); }
-  100% { transform: translateY(0px) rotate(0deg); }
+.skip-link:focus { transform: translateY(0); }
+.hero-particles {
+  background-image: radial-gradient(circle, rgba(96,165,250,.32) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(90deg, transparent, #000 75%);
 }
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.hero-atmosphere {
+  background-image: radial-gradient(ellipse at 80% 22%, rgba(37,99,235,.19), transparent 52%);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
