@@ -1,513 +1,81 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect, useMemo, useCallback, memo } from "react";
-import { createPortal } from "react-dom";
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { portfolioProjects } from "@/lib/portfolio-projects";
 
-// Project Data with Media & Layout Configuration
-const projects = [
-    {
-        id: "hirescale-ai",
-        title: "HireScale AI",
-        category: "AI System • Full Stack",
-        description: "AI-driven recruitment intelligence with real-time adaptive interview simulations.",
-        longDescription: "Architected a high-fidelity recruitment suite integrating a custom ATS scoring engine with a stateful interview simulator. The system employs a hybrid AI + rule-based evaluation logic for resume parsing and utilizes session-based memory to drive adaptive, non-linear interview flows. Built on a scalable Node.js/Supabase backbone with real-time analytics for hiring signal tracking.",
-        techStack: ["React", "TypeScript", "Node.js", "Express", "Supabase", "Gemini Pro", "Redis"],
-        repo: "#",
-        demo: "https://stateful-interview-system.vercel.app/",
-        color: "from-blue-600/20 to-violet-500/20",
-        hoverColor: "group-hover:from-blue-600/40 group-hover:to-violet-500/40",
-        span: "md:col-span-2 md:row-span-2",
-        mediaType: "image",
-        mediaUrl: "/images/hirescale-ai.png",
-        demoUrl: "/images/hirescale-ai.png"
-    },
-    {
-        id: "recovermate",
-        title: "RecoverMate",
-        category: "AI Automation • RAG",
-        description: "AI-powered invoice recovery & dispute handling system on WhatsApp.",
-        longDescription: "An end-to‑up AI system that automates invoice recovery over WhatsApp for SMBs. Features include WhatsApp automation using Twilio, AI intent classification & promise‑to‑pay detection, RAG‑based dispute handling using Pinecone, Gemini AI for response generation & date extraction, PDF invoice data extraction, and a Real‑time React dashboard with invoice risk indicators.",
-        techStack: ["React", "Node.js", "MongoDB", "Twilio", "Gemini AI", "Pinecone"],
-        repo: "#",
-        demo: "https://recovermate-web.onrender.com",
-        color: "from-emerald-600/20 to-teal-500/20",
-        hoverColor: "group-hover:from-emerald-600/40 group-hover:to-teal-500/40",
-        span: "md:col-span-1 md:row-span-2",
-        mediaType: "image",
-        mediaUrl: "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-        demoUrl: "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-    },
-    {
-        id: "restaurant-flow",
-        title: "RestaurantFlow",
-        category: "Operational Workflow • System Design",
-        description: "A multi‑tenant restaurant management interface with real‑time order lifecycle synchronization.",
-        longDescription: "A comprehensive operational system designed to decouple customer‑facing menus from back‑of‑house kitchen workflows. It utilizes a centralized React Context state engine to orchestrate orders through a multi‑stage lifecycle (Pending → Preparing → Ready → Delivered). The system manages cross‑role synchronization between Kitchen Kanban boards, Server notification panels, and Admin inventory controls.",
-        techStack: ["React 18", "Vite", "React Context", "Framer Motion", "Lucide React"],
-        repo: "#",
-        demo: "https://restaurant-ordering-kitchen.vercel.app/",
-        color: "from-orange-600/20 to-zinc-900/20",
-        hoverColor: "group-hover:from-orange-600/40 group-hover:to-zinc-900/40",
-        span: "md:col-span-2",
-        mediaType: "image",
-        mediaUrl: "/images/kitchen-os-mockup.png",
-        demoUrl: "/images/kitchen-os-mockup.png"
-    },
-    {
-        id: "pawdentify",
-        title: "Pawdentify",
-        category: "AI • Computer Vision",
-        description: "AI Dog Breed Classification using Deep Learning.",
-        longDescription: "An advanced computer vision system capable of identifying different dog breeds with high accuracy using Convolutional Neural Networks (CNNs).",
-        techStack: ["Python", "TensorFlow", "CNN", "Deep Learning"],
-        repo: "#",
-        demo: "https://pawdentify-frontend.vercel.app",
-        color: "from-orange-600/20 to-amber-500/20",
-        hoverColor: "group-hover:from-orange-600/40 group-hover:to-amber-500/40",
-        span: "md:col-span-1",
-        mediaType: "image",
-        mediaUrl: "https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-        demoUrl: "https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-    },
-    {
-        id: "stockease",
-        title: "StockEase",
-        category: "AI • Management",
-        description: "Intelligent inventory management system.",
-        longDescription: "An AI‑enhanced inventory tracking system designed to optimize stock levels and reduce wastage through intelligent forecasting.",
-        techStack: ["React", "Node.js", "AI Prediction"],
-        repo: "#",
-        demo: "https://codecrafters-stock-control-hub.lovable.app",
-        color: "from-blue-600/20 to-indigo-500/20",
-        hoverColor: "group-hover:from-blue-600/40 group-hover:to-indigo-500/20",
-        span: "md:col-span-2",
-        mediaType: "image",
-        mediaUrl: "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-        demoUrl: "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-    },
-    {
-        id: "diabetes-prediction",
-        title: "Diabetes Prediction",
-        category: "Machine Learning",
-        description: "ML‑based system for early diabetes detection.",
-        longDescription: "A machine learning predictive model built to analyze health parameters and predict the likelihood of diabetes, deployed via Streamlit for easy access.",
-        techStack: ["Python", "Scikit‑Learn", "Streamlit", "ML"],
-        repo: "#",
-        demo: "https://diabetes-prediction-app0704.streamlit.app",
-        color: "from-red-600/20 to-rose-500/20",
-        hoverColor: "group-hover:from-red-600/40 group-hover:to-rose-500/40",
-        span: "md:col-span-1",
-        mediaType: "image",
-        mediaUrl: "https://images.pexels.com/photos/5726794/pexels-photo-5726794.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-        demoUrl: "https://images.pexels.com/photos/5726794/pexels-photo-5726794.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-    },
-    {
-        id: "learn-spark",
-        title: "Learn Spark Academy",
-        category: "EdTech • Voice AI",
-        description: "Voice‑First Educational Platform.",
-        longDescription: "An interactive educational platform leveraging voice technology to enhance learning experiences for students.",
-        techStack: ["React", "Speech Recognition", "Node.js"],
-        repo: "#",
-        demo: "https://learn-spark-academy-voice.lovable.app",
-        color: "from-purple-600/20 to-violet-500/20",
-        hoverColor: "group-hover:from-purple-600/40 group-hover:to-violet-500/20",
-        span: "md:col-span-2",
-        mediaType: "image",
-        mediaUrl: "https://images.pexels.com/photos/301920/pexels-photo-301920.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-        demoUrl: "https://images.pexels.com/photos/301920/pexels-photo-301920.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-    },
-    {
-        id: "recipe-rescue",
-        title: "Zero Waste Recipe Generator",
-        category: "AI • Sustainability",
-        description: "AI‑powered platform to minimize food waste.",
-        longDescription: "An intelligent application that generates unique recipes based on ingredients you already have at home, helping to reduce food waste and promote sustainable cooking.",
-        techStack: ["React", "AI", "Node.js"],
-        repo: "#",
-        demo: "https://recipe-rescue-connect.lovable.app",
-        color: "from-green-600/20 to-lime-500/20",
-        hoverColor: "group-hover:from-green-600/40 group-hover:to-lime-500/20",
-        span: "md:col-span-1",
-        mediaType: "image",
-        mediaUrl: "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-        demoUrl: "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-    },
-
-];
-
-// Type derived from the projects array
-export type Project = typeof projects[number];
-
-type ProjectCardProps = {
-  project: Project;
-  index: number;
-  isMobile: boolean;
-  onSelect: (id: string) => void;
-};
-
-const INITIAL_VISIBLE_COUNT = 4;
-
-// Memoized Project Card – prevents unnecessary re‑renders
-const ProjectCard = memo(function ProjectCard({ project, index, isMobile, onSelect }: ProjectCardProps) {
-    const commonProps = {
-        onClick: () => onSelect(project.id),
-        className: `group relative rounded-3xl overflow-hidden cursor-pointer border border-white/10 bg-white/5 backdrop-blur-md ${project.span}`,
-        whileHover: { scale: 1.015 },
-    };
-
-    if (isMobile) {
-        return (
-            <motion.div
-                {...commonProps}
-                initial={{ opacity: 0, y: 20, scale: Math.max(0.94, 1 - index * 0.03) }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                style={{
-                    position: "sticky",
-                    top: "60px",
-                    minHeight: "70vh",
-                    maxHeight: "80vh",
-                    width: "100%",
-                    zIndex: index + 1,
-                    boxShadow: `0 ${index * 4}px ${12 + index * 4}px rgba(0,0,0,${0.15 + index * 0.07})`,
-                    marginTop: index === 0 ? 0 : "80vh",
-                    transform: index === 0 ? "scale(1)" : "scale(0.95)",
-                    opacity: index === 0 ? 1 : 0.9,
-                }}
-            >
-                <img
-                    src={project.mediaUrl}
-                    alt={project.title}
-                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-all duration-700 group-hover:scale-110"
-                />
-                <div className={`absolute inset-0 bg-linear-to-br ${project.color} ${project.hoverColor} transition-all duration-500 opacity-60 group-hover:opacity-80 mix-blend-overlay`} />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500" />
-                <div className="absolute inset-0 p-8 flex flex-col justify-between z-10">
-                    <div className="flex justify-between items-start">
-                        <span className="inline-block px-3 py-1 rounded-full bg-black/40 border border-white/10 text-xs font-mono text-blue-300 backdrop-blur-md">
-                            {project.category}
-                        </span>
-                        <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white transform -rotate-45 group-hover:rotate-0 transition-transform duration-300">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div className="relative group/btn-container">
-                        <h3 className="text-2xl font-bold text-white mb-2 leading-tight group-hover:translate-x-1 transition-transform drop-shadow-lg">
-                            {project.title}
-                        </h3>
-                        <p className="text-gray-200 text-sm line-clamp-3 leading-relaxed opacity-90 group-hover:opacity-100 transition-opacity drop-shadow-md pr-20">
-                            {project.description}
-                        </p>
-                        {project.demo !== "#" && (
-                            <div className="absolute bottom-0 right-0 z-20">
-                                <div className="relative group/tooltip">
-                                    <motion.a
-                                        href={project.demo}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={(e) => e.stopPropagation()}
-                                        whileHover={{ scale: 1.1, boxShadow: "0 0 20px rgba(255,255,255,0.3)" }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold backdrop-blur-md transition-colors"
-                                    >
-                                        Live Demo
-                                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                        </svg>
-                                    </motion.a>
-                                    <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/10 z-30">
-                                        View Live Project
-                                    </span>
-                                </div>
-                            </div>
-                        )}
-                        <div className="flex flex-wrap gap-2 mt-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
-                            {project.techStack.slice(0, 3).map(t => (
-                                <span key={t} className="text-[10px] uppercase tracking-wider text-white/80 bg-black/40 px-2 py-1 rounded backdrop-blur-sm border border-white/5">
-                                    {t}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </motion.div>
-        );
-    }
-
-    // Desktop layout
-    return (
-        <motion.div
-            {...commonProps}
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ duration: 0.3 }}
-            viewport={{ once: true }}
-        >
-            <img
-                src={project.mediaUrl}
-                alt={project.title}
-                className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-all duration-700 group-hover:scale-110"
-            />
-            <div className={`absolute inset-0 bg-linear-to-br ${project.color} ${project.hoverColor} transition-all duration-500 opacity-60 group-hover:opacity-80 mix-blend-overlay`} />
-            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500" />
-            <div className="absolute inset-0 p-8 flex flex-col justify-between z-10">
-                <div className="flex justify-between items-start">
-                    <span className="inline-block px-3 py-1 rounded-full bg-black/40 border border-white/10 text-xs font-mono text-blue-300 backdrop-blur-md">
-                        {project.category}
-                    </span>
-                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white transform -rotate-45 group-hover:rotate-0 transition-transform duration-300">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </div>
-                </div>
-                <div className="relative group/btn-container">
-                    <h3 className="text-2xl font-bold text-white mb-2 leading-tight group-hover:translate-x-1 transition-transform drop-shadow-lg">
-                        {project.title}
-                    </h3>
-                    <p className="text-gray-200 text-sm line-clamp-3 leading-relaxed opacity-90 group-hover:opacity-100 transition-opacity drop-shadow-md pr-20">
-                        {project.description}
-                    </p>
-                    {project.demo !== "#" && (
-                        <div className="absolute bottom-0 right-0 z-20">
-                            <div className="relative group/tooltip">
-                                <motion.a
-                                    href={project.demo}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={(e) => e.stopPropagation()}
-                                    whileHover={{ scale: 1.1, boxShadow: "0 0 20px rgba(255,255,255,0.3)" }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold backdrop-blur-md transition-colors"
-                                >
-                                    Live Demo
-                                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                </motion.a>
-                                <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/10 z-30">
-                                    View Live Project
-                                </span>
-                            </div>
-                        </div>
-                    )}
-                    <div className="flex flex-wrap gap-2 mt-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
-                        {project.techStack.slice(0, 3).map(t => (
-                            <span key={t} className="text-[10px] uppercase tracking-wider text-white/80 bg-black/40 px-2 py-1 rounded backdrop-blur-sm border border-white/5">
-                                {t}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </motion.div>
-    );
-});
-// End of ProjectCard component
-
-// Modal rendered via React Portal – isolates it from the Projects DOM tree
-
-type ProjectModalProps = {
-  project: Project;
-  onClose: () => void;
-};
-function ProjectModal({ project, onClose }: ProjectModalProps) {
-    return createPortal(
-        <>
-            <AnimatePresence>
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="fixed inset-0 bg-black/80 backdrop-blur-xl z-60"
-                    onClick={onClose}
-                />
-                <div className="fixed inset-0 flex items-center justify-center z-70 pointer-events-auto p-4 md:p-8">
-                    <motion.div
-                        layoutId={project.id}
-                        className="bg-[#121212] w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-4xl border border-white/10 shadow-2xl relative scrollbar-hide"
-                        style={{ overscrollBehavior: "contain" }}
-                    >
-                        <button
-                            onClick={onClose}
-                            className="absolute top-6 right-6 z-20 p-2 bg-black/50 hover:bg-black/80 rounded-full text-white/70 hover:text-white transition-colors border border-white/10"
-                        >
-                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                        <div className="flex flex-col md:flex-row h-full">
-                            {/* Visual Side */}
-                            <div className="w-full md:w-2/5 min-h-[300px] relative overflow-hidden flex flex-col justify-end p-8">
-                                <img
-                                    src={project.demoUrl || project.mediaUrl}
-                                    alt={project.title}
-                                    className="absolute inset-0 w-full h-full object-cover opacity-80"
-                                />
-                                <div className={`absolute inset-0 bg-linear-to-b ${project.color} mix-blend-overlay opacity-80`} />
-                                <div className="absolute inset-0 bg-black/20" />
-                                <motion.span
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.2 }}
-                                    className="relative z-10 inline-block px-3 py-1 rounded-full bg-black/40 text-xs font-mono text-white mb-4 w-fit border border-white/10 backdrop-blur-md"
-                                >
-                                    {project.category}
-                                </motion.span>
-                                <motion.h3
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.3 }}
-                                    className="relative z-10 text-4xl font-bold text-white leading-none tracking-tight drop-shadow-xl"
-                                >
-                                    {project.title}
-                                </motion.h3>
-                            </div>
-                            {/* Content Side */}
-                            <div className="w-full md:w-3/5 p-8 md:p-12 bg-[#121212]">
-                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
-                                    <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">About the project</h4>
-                                    <p className="text-gray-300 leading-relaxed mb-8 text-lg">{project.longDescription}</p>
-                                    <div className="mb-10">
-                                        <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Core Technologies</h4>
-                                        <div className="flex flex-wrap gap-2">
-                                            {project.techStack.map((tech, i) => (
-                                                <motion.span
-                                                    key={tech}
-                                                    initial={{ opacity: 0, scale: 0.9 }}
-                                                    animate={{ opacity: 1, scale: 1 }}
-                                                    transition={{ delay: 0.5 + i * 0.05 }}
-                                                    className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-sm text-gray-200 border border-white/5 transition-colors cursor-default"
-                                                >
-                                                    {tech}
-                                                </motion.span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    <div className="flex gap-4 pt-4 border-t border-white/10">
-                                        <a
-                                            href={project.repo}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex-1 py-4 rounded-xl bg-white text-black font-bold text-center hover:bg-gray-200 transition-colors flex items-center justify-center gap-2"
-                                        >
-                                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                                            </svg>
-                                            View Code
-                                        </a>
-                                        <a
-                                            href={project.demo}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex-1 py-4 rounded-xl bg-white/5 text-white font-bold text-center hover:bg-white/10 transition-colors border border-white/10 flex items-center justify-center gap-2"
-                                        >
-                                            Live Demo
-                                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                            </svg>
-                                        </a>
-                                    </div>
-                                </motion.div>
-                            </div>
-                        </div>
-                    </motion.div>
-                </div>
-            </AnimatePresence>
-        </>
-        , document.body
-    );
-}
-
+type Category = "All" | "AI Agents" | "Full Stack" | "Platforms";
+const filters: Category[] = ["All", "AI Agents", "Full Stack", "Platforms"];
 
 export default function Projects() {
-    const [mounted, setMounted] = useState(false);
-    const [isMobile, setIsMobile] = useState(false);
-    const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Category>("All");
+  const visible = portfolioProjects.filter(
+    (project) => filter === "All" || project.category === filter
+  );
 
-    const selectedProject = useMemo(() => projects.find(p => p.id === selectedId), [selectedId]);
+  return (
+    <section id="projects" aria-labelledby="projects-title" className="relative bg-[#070b14] px-4 py-24 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[.24em] text-blue-300">Selected work · {portfolioProjects.length} projects</p>
+            <h2 id="projects-title" className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+              Projects <span className="bg-gradient-to-r from-slate-100 via-blue-300 to-blue-500 bg-clip-text text-transparent">with purpose.</span>
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
+              Real software engineering work across intelligent agents, business automation, and developer platforms.
+              Project descriptions identify the problem, contribution and architecture without fabricated numbers.
+            </p>
+          </div>
+          <Link href="/projects" className="w-fit rounded-full border border-blue-400/40 px-5 py-3 text-sm font-semibold text-blue-100 transition hover:bg-blue-400/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">Project archive →</Link>
+        </div>
 
-    useEffect(() => {
-        setMounted(true);
-        const handleResize = () => setIsMobile(window.innerWidth < 768);
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+        <div role="group" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
+          {filters.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setFilter(category)}
+              aria-pressed={filter === category}
+              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${filter === category ? "border-blue-400 bg-blue-500/20 text-white" : "border-white/15 text-slate-300 hover:border-blue-400/50 hover:text-white"}`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
 
-    // Scroll lock when modal is open – restores exact scroll position on close
-    useEffect(() => {
-        if (selectedId) {
-            const scrollY = window.scrollY;
-            document.body.style.position = 'fixed';
-            document.body.style.top = `-${scrollY}px`;
-            document.body.style.left = '0';
-            document.body.style.right = '0';
-            document.body.style.overflow = 'hidden';
-        } else {
-            const top = document.body.style.top;
-            const scrollY = top ? parseInt(top.replace('-', ''), 10) : 0;
-            document.body.style.position = '';
-            document.body.style.top = '';
-            document.body.style.left = '';
-            document.body.style.right = '';
-            document.body.style.overflow = '';
-            window.scrollTo(0, scrollY);
-        }
-    }, [selectedId]);
-
-    const handleSelect = useCallback((id: string) => setSelectedId(id), []);
-    const handleClose = useCallback(() => setSelectedId(null), []);
-
-    return (
-        <section className="relative z-20 bg-[#0a0a0a] min-h-screen py-32 px-4 md:px-12 overflow-visible md:overflow-hidden" id="projects">
-            {/* Background Ambience */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px]" />
-            </div>
-
-            <div className="max-w-7xl mx-auto relative">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="mb-16"
-                >
-                    <h2 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-                        Selected <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-purple-400">Works</span>
-                    </h2>
-                    <p className="text-gray-400 text-lg max-w-2xl leading-relaxed">
-                        A curated selection of projects demonstrating full-stack capabilities, microservices architecture, and modern interface design.
-                    </p>
-                    {mounted && isMobile ? (
-                        <div className="relative" style={{ perspective: '1000px' }}>
-                            {projects.map((project, index) => (
-                                <ProjectCard key={project.id} project={project} index={index} isMobile={true} onSelect={handleSelect} />
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(280px,auto)] grid-flow-dense">
-                            <AnimatePresence mode="popLayout">
-                                {projects.map((project, index) => (
-                                    <ProjectCard key={project.id} project={project} index={index} isMobile={false} onSelect={handleSelect} />
-                                ))}
-                            </AnimatePresence>
-                        </div>
-                    )}
-                </motion.div>
-            </div>
-
-            {/* Portal Modal */}
-            {selectedProject && selectedId && (
-                <ProjectModal project={selectedProject} onClose={handleClose} />
-            )}
-        </section>
-    );
+        <div aria-live="polite" className="sr-only">Showing {visible.length} projects</div>
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {visible.map((project, index) => (
+            <article key={project.slug} className={`group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101827] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_18px_60px_rgba(37,99,235,.13)] ${index === 0 && filter === "All" ? "md:col-span-2" : ""}`}>
+              {project.image ? (
+                <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
+                  <Image src={project.image} alt={`Application screenshot for ${project.title}`} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.025]" />
+                </div>
+              ) : (
+                <div className="flex aspect-[16/9] items-center justify-center border-b border-white/5 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,.25),transparent_60%),linear-gradient(120deg,#0b1220,#101e36)] px-6">
+                  <span aria-hidden="true" className="max-w-full break-words text-center text-2xl font-black tracking-tight text-blue-100/80 sm:text-4xl">{project.title}</span>
+                </div>
+              )}
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-300">{project.category}</p>
+                <h3 className="mt-3 text-2xl font-bold text-white">{project.title}</h3>
+                <p className="mt-1 text-sm text-slate-300">{project.subtitle}</p>
+                <p className="mt-4 flex-1 text-sm leading-7 text-slate-300">{project.summary}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.stack.slice(0, 4).map((technology) => <span key={technology} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">{technology}</span>)}
+                </div>
+                <div className="mt-6 flex flex-wrap gap-4 border-t border-white/10 pt-5 text-sm font-semibold">
+                  <Link href={`/projects#${project.slug}`} className="text-blue-300 hover:text-blue-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">Case study →</Link>
+                  {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-slate-200 underline-offset-4 hover:underline">GitHub ↗</a>}
+                  {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="text-slate-200 underline-offset-4 hover:underline">Live demo ↗</a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
