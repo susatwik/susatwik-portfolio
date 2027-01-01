@@ -40,13 +40,13 @@ export const metadata: Metadata = {
     title: "Susatwik Manuri | Full-Stack & AI Developer",
     description,
     locale: "en_IN",
-    images: [{ url: "/s.jpeg", width: 1200, height: 630, alt: "Susatwik Manuri" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Susatwik Manuri — Full-Stack and AI Developer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Susatwik Manuri | Full-Stack & AI Developer",
     description,
-    images: ["/s.jpeg"],
+    images: ["/opengraph-image"],
   },
   icons: {
     icon: "/favicon.ico",
